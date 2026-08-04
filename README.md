@@ -1,4 +1,4 @@
-# GCML-PWK — Neural sampling from cognitive maps
+# GCML-PWK-Neuromorfico-04 </br> Neural sampling from cognitive maps
 
 **A native [POWER-KI](https://github.com/POWER-KI) implementation of the Generative Cognitive Map Learner (GCML)**
 
