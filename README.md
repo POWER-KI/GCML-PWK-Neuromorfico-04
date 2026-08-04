@@ -209,7 +209,9 @@ It could not be simpler (Windows application):
 1. **Download and install POWER-KI** from GitHub — **https://github.com/POWER-KI** — in the
    **Executor** version (to run it) or the **Dev** version (to also open and inspect it).
 2. **Copy the `NEUROMORFICO-04.pwk` package** onto your PC.
-3. **Double-click** it to run.
+   ➡️ [Download NEUROMORFICO-04.pwk](https://github.com/POWER-KI/GCML-PWK-Neuromorfico-04/releases/latest/download/NEUROMORFICO-04.pwk)
+
+4. **Double-click** it to run.
 
 The main window `GCML-PWK` opens. Start with **`1. Train grid + W`**, then **`2. Sample trajectory`**.
 
