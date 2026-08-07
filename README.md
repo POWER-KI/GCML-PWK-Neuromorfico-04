@@ -170,7 +170,73 @@ trajectories per `T1`) so an interpreted PKA answers in seconds on a normal PC �
 
 ---
 
-## 4. Package contents
+## 4. Real-time example: Ping-Pong GCML — neuromorphic online learning in action 🏓
+
+While the three domains above learn a map **once** and then sample from it offline, the companion
+package **Ping-Pong GCML** puts the very same neuromorphic machinery to work **live, at 60 Hz**,
+inside a running game. It is the most direct demonstration of *why* local-plasticity cognitive
+maps matter for edge / neuromorphic hardware: **the agent learns while it plays, and re-adapts on
+the fly when the world changes — no re-training, no gradient, no dataset.**
+
+▶️ **Watch the video demo:**
+[**PingPong-GCML.mp4**](https://github.com/POWER-KI/GCML-PWK-Neuromorfico-04/raw/main/PingPong-GCML.mp4)
+
+⬇️ **Download the package:**
+[**PINGPONG-GCML.pwk**](https://github.com/POWER-KI/GCML-PWK-Neuromorfico-04/releases/latest/download/PINGPONG-GCML.pwk)
+(double-click to run, exactly like the main package — see §6)
+
+### What it is
+
+A two-paddle ping-pong game rendered on a WUI canvas. The **left paddle is controlled entirely by
+a GCML agent**; the **right paddle is a scripted chaser**. Crucially, the agent contains **no
+programmed control rule**: it does not "know" that it should follow the ball. It discovers how its
+two motor commands (*up* / *down*) move it in the world, builds a cognitive map of its own
+one-dimensional state, and uses that map to imagine and select the action that homes in on the
+target.
+
+### How the GCML core maps onto the game
+
+The same four ingredients of the paper reappear, here in a 1-D real-time setting:
+
+- **State encoding (grid-like code).** The paddle's normalized vertical position `y ∈ [0,1]` is
+  encoded by `NC = 16` neurons as `s[i] = 1 + cos(k[i]·y + φ[i])`, with wavelengths spanning
+  `λ = 1.5 … 6.0`. This is the same positive-cosine population code used for the grid cells of
+  Fig. 1 — just in one dimension.
+- **Forward model V and inverse model W**, learned **online at every frame** by local rules with a
+  Hebbian-trace **decay** (`V += η_V((s'−s) − V)`, `W *= DECAY` then `W[a] += η_W(s'−s)`). Only
+  `NA = 2` action neurons — never a third "stay" action, which would silently capture the WTA.
+- **Utility → noise → winner-take-all → bootstrapping.** The utility `u = W(s* − s)` is normalized,
+  Gaussian noise σ is injected, WTA picks the command, and the *imagined* next state
+  `ŝ' = ŝ + V·a` is used to roll out `K` short trajectories (the faint "ghost" paths drawn on the
+  canvas) — pure goal-directed imagination, identical in spirit to eq. 16–20.
+
+### The neuromorphic punch-line: instant re-adaptation
+
+Two switches turn the demo into a live stress-test of online local plasticity:
+
+- **`Goal` toggle** — *Intercept* (chase the predicted ball landing point) vs *Avoid* (flee it).
+  The goal `s*` is just a synaptic input to the network, so switching it needs **no re-training** —
+  exactly the paper's argument that "the problem-solving goal can be communicated to a GCML through
+  synaptic input".
+- **`Fault` toggle ("COMMANDS INVERTED")** — the motor commands are physically reversed. A hand-coded
+  controller would drive the paddle straight into the wall forever. The GCML instead **re-learns the
+  inverted body within a few seconds** (the trace decay `DECAY` is what makes forgetting-and-relearning
+  fast), and resumes tracking. This is the online, on-chip adaptability that motivates the whole
+  paper, shown in real time.
+
+Additional controls (`Learning` on/off, `Show imagination`, noise **σ** slider, samples **K**
+slider, `Forget the map`) and live diagnostic panels (intercept/miss counts, learned steps,
+direction-correct rate, ‖W‖, per-decision latency, the population-code histogram of `s` vs `s*`,
+and the `2 × NC` W-matrix heat-map) let you watch the cognitive map form, degrade and re-form.
+
+> Like the main package, Ping-Pong GCML is a native POWER-KI application: a single ASSEMBLY plus a
+> WUI canvas, no external kernels, no GPU, no numeric library — the whole learning agent is 64 real
+> weights (`V` and `W`) updated with a handful of local operations per frame, which is precisely the
+> kind of minimal, in-memory computation the paper proposes for energy-efficient edge devices.
+
+---
+
+## 5. Package contents
 
 ```
 NEUROMORFICO-04.pwk      The POWER-KI package (double-click to run)
@@ -184,6 +250,9 @@ NEUROMORFICO-04.pwk      The POWER-KI package (double-click to run)
    ├─ gcml_silhouettes.csv   flattened 10×10 silhouettes (quick demo)
    ├─ gcml_tiling_test8.csv  8-block silhouettes (100 columns of 0/1)
    └─ gcml_tiling_test6.csv  200 columns: 6-block initial + 2-block goal (partial decomposition)
+
+PINGPONG-GCML.pwk        Companion real-time package (see §4)
+PingPong-GCML.mp4        Video demo of the ping-pong online-learning agent
 
 GCML-REPRODUCIBILITY.md  Figure-by-figure reproducibility notes
 README.md                This file
@@ -202,7 +271,7 @@ with the same rules as `dataset_tiling.py`.
 
 ---
 
-## 5. Installation & execution
+## 6. Installation & execution
 
 It could not be simpler (Windows application):
 
@@ -210,10 +279,12 @@ It could not be simpler (Windows application):
    **Executor** version (to run it) or the **Dev** version (to also open and inspect it).
 2. **Copy the `NEUROMORFICO-04.pwk` package** onto your PC.
    ➡️ [Download NEUROMORFICO-04.pwk](https://github.com/POWER-KI/GCML-PWK-Neuromorfico-04/releases/latest/download/NEUROMORFICO-04.pwk)
+   🏓 [Download PINGPONG-GCML.pwk](https://github.com/POWER-KI/GCML-PWK-Neuromorfico-04/releases/latest/download/PINGPONG-GCML.pwk)
 
 4. **Double-click** it to run.
 
 The main window `GCML-PWK` opens. Start with **`1. Train grid + W`**, then **`2. Sample trajectory`**.
+For the real-time demo, run `PINGPONG-GCML.pwk` and toggle `Fault` to watch the agent re-adapt live.
 
 > Because the app scales all sizes down, training completes in a few seconds and sampling is
 > near-instant. If a CSV file is missing you'll simply see a note in the log and the data is
@@ -221,7 +292,7 @@ The main window `GCML-PWK` opens. Start with **`1. Train grid + W`**, then **`2.
 
 ---
 
-## 6. License
+## 7. License
 
 **MIT.**
 
