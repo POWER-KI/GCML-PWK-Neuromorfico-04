@@ -172,6 +172,8 @@ trajectories per `T1`) so an interpreted PKA answers in seconds on a normal PC �
 
 ## 4. Real-time example: Ping-Pong GCML — neuromorphic online learning in action 🏓
 
+![PingPong-GCML main window](PingPong.png)
+
 While the three domains above learn a map **once** and then sample from it offline, the companion
 package **Ping-Pong GCML** puts the very same neuromorphic machinery to work **live, at 60 Hz**,
 inside a running game. It is the most direct demonstration of *why* local-plasticity cognitive
