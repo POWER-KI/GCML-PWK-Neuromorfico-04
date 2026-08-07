@@ -189,7 +189,7 @@ the fly when the world changes — no re-training, no gradient, no dataset.**
 
 ### What it is
 
-A two-paddle ping-pong game rendered on a WUI canvas. The **left paddle is controlled entirely by
+A two-paddle ping-pong game rendered on a GUI canvas. The **left paddle is controlled entirely by
 a GCML agent**; the **right paddle is a scripted chaser**. Crucially, the agent contains **no
 programmed control rule**: it does not "know" that it should follow the ball. It discovers how its
 two motor commands (*up* / *down*) move it in the world, builds a cognitive map of its own
@@ -231,8 +231,8 @@ slider, `Forget the map`) and live diagnostic panels (intercept/miss counts, lea
 direction-correct rate, ‖W‖, per-decision latency, the population-code histogram of `s` vs `s*`,
 and the `2 × NC` W-matrix heat-map) let you watch the cognitive map form, degrade and re-form.
 
-> Like the main package, Ping-Pong GCML is a native POWER-KI application: a single ASSEMBLY plus a
-> WUI canvas, no external kernels, no GPU, no numeric library — the whole learning agent is 64 real
+> Like the main package, Ping-Pong GCML is a native POWER-KI application: a single Package: ASSEMBLY+GUI,
+> no external kernels, no GPU, no numeric library — the whole learning agent is 64 real
 > weights (`V` and `W`) updated with a handful of local operations per frame, which is precisely the
 > kind of minimal, in-memory computation the paper proposes for energy-efficient edge devices.
 
